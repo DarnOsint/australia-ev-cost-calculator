@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Australia EV Cost Calculator 2025 — Electric Vehicle vs Petrol Savings</title>
+
+  <!-- SEO Meta -->
+  <meta name="description" content="Free Australia EV cost calculator 2025. Compare electric vehicle vs petrol running costs by state. Includes electricity rates, government rebates, FBT exemption, 5-year total cost of ownership and break-even point." />
+  <meta name="keywords" content="australia ev cost calculator 2025, electric car running cost australia, ev vs petrol cost comparison australia, ev savings calculator australia, best ev australia 2025, electric vehicle rebate australia 2025, ev total cost of ownership australia, tesla model 3 running cost australia, byd atto 3 cost australia, ev charging cost australia, nsw ev rebate 2025, vic ev stamp duty, fbt exemption ev australia" />
+  <meta name="author" content="DarnOsint" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://DarnOsint.github.io/australia-ev-cost-calculator" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Australia EV Cost Calculator 2025 — EV vs Petrol Savings" />
+  <meta property="og:description" content="Compare electric vehicle vs petrol running costs across all Australian states. Includes government rebates, FBT exemption, 5-year TCO and break-even point." />
+  <meta property="og:url" content="https://DarnOsint.github.io/australia-ev-cost-calculator" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Australia EV Cost Calculator 2025" />
+  <meta name="twitter:description" content="Free EV vs petrol cost comparison for all Australian states. Rebates, FBT, 5-year TCO and break-even included." />
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Australia EV Cost Calculator 2025",
+    "url": "https://DarnOsint.github.io/australia-ev-cost-calculator",
+    "description": "Free calculator comparing electric vehicle vs petrol running costs across Australian states including government incentives and 5-year total cost of ownership.",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Any",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "AUD"
+    }
+  }
+  </script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <div class="logo">
+          <span class="logo-icon">⚡</span>
+          <span class="logo-text">AUS EV Calculator</span>
+        </div>
+        <div class="header-badge">2025 Edition</div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <h1>Australia EV Cost Calculator <span class="year-badge">2025</span></h1>
+        <p class="hero-sub">Compare electric vehicle vs petrol running costs across all Australian states. Includes government rebates, FBT exemption, 5-year total cost of ownership, and your personal break-even point.</p>
+        <div class="hero-tags">
+          <span class="tag">Free Tool</span>
+          <span class="tag">No Sign-up</span>
+          <span class="tag">2025 Data</span>
+          <span class="tag">All States</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Context Banner: Fuel Efficiency Standards 2025 -->
+    <section class="info-banner">
+      <div class="container">
+        <div class="banner-inner">
+          <span class="banner-icon">📋</span>
+          <div>
+            <strong>New Vehicle Efficiency Standard (NVES) 2025:</strong> Australia's first mandatory fuel efficiency standards came into force in 2025, requiring new car fleets to meet CO₂ limits. This is accelerating EV availability and driving down prices — making this the best time to switch.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Calculator -->
+    <section class="calc-section">
+      <div class="container">
+        <div class="calc-grid">
+
+          <!-- LEFT: Inputs -->
+          <div class="inputs-panel">
+
+            <!-- EV Selection -->
+            <div class="card">
+              <h2 class="card-title"><span class="card-icon">🚗</span> Your Electric Vehicle</h2>
+
+              <div class="form-group">
+                <label for="evModel">Select EV Model</label>
+                <select id="evModel">
+                  <option value="tesla_model3">Tesla Model 3 (Standard Range)</option>
+                  <option value="byd_atto3">BYD Atto 3 (Extended)</option>
+                  <option value="mg_zs_ev">MG ZS EV (Long Range)</option>
+                  <option value="kia_ev6">Kia EV6 (Standard Range)</option>
+                  <option value="hyundai_ioniq5">Hyundai Ioniq 5 (Long Range)</option>
+                  <option value="nissan_leaf">Nissan Leaf (40kWh)</option>
+                  <option value="polestar2">Polestar 2 (Standard Range)</option>
+                </select>
+              </div>
+
+              <div class="ev-specs-display" id="evSpecsDisplay">
+                <!-- Populated by JS -->
+              </div>
+
+              <div class="form-group">
+                <label for="evPurchasePrice">
+                  EV Purchase Price (AUD)
+                  <span class="label-hint">Pre-filled from model — adjust if you have a deal</span>
+                </label>
+                <div class="input-prefix-wrap">
+                  <span class="input-prefix">$</span>
+                  <input type="number" id="evPurchasePrice" min="20000" max="200000" step="500" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="evIncentive" id="evIncentiveLbl">Government Incentive Applied (AUD)</label>
+                <div class="input-prefix-wrap">
+                  <span class="input-prefix">$</span>
+                  <input type="number" id="evIncentive" min="0" max="10000" step="100" value="0" />
+                </div>
+                <div class="incentive-hint" id="incentiveHint"></div>
+              </div>
+            </div>
+
+            <!-- Petrol Car -->
+            <div class="card">
+              <h2 class="card-title"><span class="card-icon">⛽</span> Your Current Petrol Car</h2>
+
+              <div class="form-group">
+                <label for="petrolEfficiency">Fuel Efficiency (L/100km)</label>
+                <div class="input-suffix-wrap">
+                  <input type="number" id="petrolEfficiency" min="4" max="20" step="0.1" value="8.5" />
+                  <span class="input-suffix">L/100km</span>
+                </div>
+                <span class="label-hint">Average Australian passenger car: ~8–9 L/100km</span>
+              </div>
+
+              <div class="form-group">
+                <label for="petrolPurchasePrice">Petrol Car Purchase Price (AUD)</label>
+                <div class="input-prefix-wrap">
+                  <span class="input-prefix">$</span>
+                  <input type="number" id="petrolPurchasePrice" min="10000" max="150000" step="500" value="35000" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="petrolPrice">Current Petrol Price (AUD/L)</label>
+                <div class="input-prefix-wrap">
+                  <span class="input-prefix">$</span>
+                  <input type="number" id="petrolPrice" min="1.00" max="3.50" step="0.01" value="2.00" />
+                </div>
+                <span class="label-hint">2025 average: $1.90–$2.10/L (ACCC data)</span>
+              </div>
+            </div>
+
+            <!-- Driving & Location -->
+            <div class="card">
+              <h2 class="card-title"><span class="card-icon">📍</span> Driving & Location</h2>
+
+              <div class="form-group">
+                <label for="state">Your State / Territory</label>
+                <select id="state">
+                  <option value="NSW">NSW — New South Wales</option>
+                  <option value="VIC">VIC — Victoria</option>
+                  <option value="QLD">QLD — Queensland</option>
+                  <option value="SA">SA — South Australia</option>
+                  <option value="WA">WA — Western Australia</option>
+                  <option value="TAS">TAS — Tasmania</option>
+                  <option value="NT">NT — Northern Territory</option>
+                  <option value="ACT">ACT — Australian Capital Territory</option>
+                </select>
+              </div>
+
+              <div class="electricity-rate-display" id="electricityRateDisplay"></div>
+
+              <div class="form-group">
+                <label for="annualKm">Annual Distance Driven (km)</label>
+                <div class="input-suffix-wrap">
+                  <input type="number" id="annualKm" min="1000" max="100000" step="500" value="15000" />
+                  <span class="input-suffix">km/yr</span>
+                </div>
+                <span class="label-hint">Australian average: ~13,000–15,000 km/year</span>
+              </div>
+
+              <div class="form-group">
+                <label for="homeChargePct">Home Charging vs Public Charging</label>
+                <div class="slider-wrap">
+                  <input type="range" id="homeChargePct" min="0" max="100" step="5" value="80" />
+                </div>
+                <div class="slider-labels">
+                  <span id="homeChargePctLabel">80% Home</span>
+                  <span id="publicChargePctLabel">20% Public DC</span>
+                </div>
+                <span class="label-hint">Home charging (~30c/kWh) is much cheaper than public DC fast charging (~60c/kWh)</span>
+              </div>
+            </div>
+
+            <!-- FBT / Work Use -->
+            <div class="card">
+              <h2 class="card-title"><span class="card-icon">💼</span> FBT Exemption (Work Use)</h2>
+              <p class="card-desc">Under the 2025 FBT exemption, eligible EVs provided through a salary sacrifice arrangement are exempt from Fringe Benefits Tax, saving employees significant income tax. Applies to EVs under <strong>$89,332</strong> (2025 luxury car tax threshold).</p>
+
+              <div class="form-group">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="fbtEligible" />
+                  <span class="checkbox-custom"></span>
+                  I am salary sacrificing / using this EV for work (FBT exempt)
+                </label>
+              </div>
+
+              <div class="form-group fbt-fields" id="fbtFields" style="display:none;">
+                <label for="annualSalary">Your Annual Gross Salary (AUD)</label>
+                <div class="input-prefix-wrap">
+                  <span class="input-prefix">$</span>
+                  <input type="number" id="annualSalary" min="40000" max="500000" step="1000" value="100000" />
+                </div>
+                <span class="label-hint">Used to estimate marginal tax rate and FBT savings</span>
+              </div>
+            </div>
+
+            <button class="btn-calculate" id="calculateBtn" onclick="calculate()">
+              ⚡ Calculate My EV Savings
+            </button>
+          </div>
+
+          <!-- RIGHT: Results -->
+          <div class="results-panel" id="resultsPanel">
+            <div class="results-placeholder" id="resultsPlaceholder">
+              <div class="placeholder-icon">⚡</div>
+              <p>Fill in your details and click <strong>Calculate</strong> to see your personalised EV savings breakdown.</p>
+            </div>
+
+            <div class="results-content" id="resultsContent" style="display:none;">
+
+              <!-- Summary Cards -->
+              <div class="summary-cards">
+                <div class="summary-card highlight">
+                  <div class="summary-label">5-Year Saving with EV</div>
+                  <div class="summary-value" id="res5YearSaving">—</div>
+                  <div class="summary-sub" id="res5YearSavingNote"></div>
+                </div>
+                <div class="summary-card">
+                  <div class="summary-label">Annual Fuel Saving</div>
+                  <div class="summary-value" id="resAnnualFuelSaving">—</div>
+                </div>
+                <div class="summary-card">
+                  <div class="summary-label">Break-Even Point</div>
+                  <div class="summary-value" id="resBreakEven">—</div>
+                </div>
+                <div class="summary-card green">
+                  <div class="summary-label">CO₂ Saved Per Year</div>
+                  <div class="summary-value" id="resCO2">—</div>
+                </div>
+              </div>
+
+              <!-- 5-Year TCO Comparison -->
+              <div class="card result-card">
+                <h3 class="card-title">5-Year Total Cost of Ownership</h3>
+                <div class="tco-table">
+                  <div class="tco-row tco-header">
+                    <div>Cost Item</div>
+                    <div>EV</div>
+                    <div>Petrol Car</div>
+                  </div>
+                  <div class="tco-row">
+                    <div>Purchase Price</div>
+                    <div id="tco-ev-purchase">—</div>
+                    <div id="tco-pet-purchase">—</div>
+                  </div>
+                  <div class="tco-row">
+                    <div>Less: Govt Incentives</div>
+                    <div id="tco-ev-incentive" class="saving">—</div>
+                    <div id="tco-pet-incentive">—</div>
+                  </div>
+                  <div class="tco-row">
+                    <div>Fuel / Charging (5yr)</div>
+                    <div id="tco-ev-fuel">—</div>
+                    <div id="tco-pet-fuel">—</div>
+                  </div>
+                  <div class="tco-row">
+                    <div>Servicing (5yr)</div>
+                    <div id="tco-ev-service">—</div>
+                    <div id="tco-pet-service">—</div>
+                  </div>
+                  <div class="tco-row">
+                    <div>Registration (5yr)</div>
+                    <div id="tco-ev-rego">—</div>
+                    <div id="tco-pet-rego">—</div>
+                  </div>
+                  <div class="tco-row tco-total">
+                    <div>Total (5 Years)</div>
+                    <div id="tco-ev-total">—</div>
+                    <div id="tco-pet-total">—</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Annual Cost Breakdown -->
+              <div class="card result-card">
+                <h3 class="card-title">Annual Running Cost Breakdown</h3>
+                <div class="bar-chart" id="barChart">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+
+              <!-- Charging Cost Detail -->
+              <div class="card result-card">
+                <h3 class="card-title">Charging Cost Detail</h3>
+                <div class="detail-rows" id="chargingDetail">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+
+              <!-- State Incentives -->
+              <div class="card result-card" id="incentivesCard">
+                <h3 class="card-title">2025 Government Incentives for Your State</h3>
+                <div id="incentivesContent">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+
+              <!-- FBT Result -->
+              <div class="card result-card" id="fbtCard" style="display:none;">
+                <h3 class="card-title">FBT Exemption Savings</h3>
+                <div id="fbtContent">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+
+              <!-- CO2 Detail -->
+              <div class="card result-card">
+                <h3 class="card-title">Environmental Impact</h3>
+                <div class="detail-rows" id="co2Detail">
+                  <!-- Populated by JS -->
+                </div>
+              </div>
+
+              <!-- Disclaimer -->
+              <div class="disclaimer">
+                <strong>Disclaimer:</strong> All figures are estimates based on 2025 Australian averages and publicly available government data. Actual costs will vary. Verify current incentive eligibility at your state government website before making purchasing decisions. Electricity and petrol prices fluctuate — update inputs to match your local prices for best accuracy.
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Donation Section -->
+    <section class="donation-section">
+      <div class="container">
+        <div class="donation-card">
+          <div class="donation-icon">💖</div>
+          <h2>Support This Free Tool</h2>
+          <p>This calculator is 100% free — no ads, no data collection, no paywalls. If it helped you make a better decision, please consider a small donation to keep it running and updated.</p>
+          <div class="donation-addresses">
+            <div class="donation-item">
+              <span class="donation-label">Bitcoin (BTC)</span>
+              <code class="donation-address" onclick="copyAddress(this)">bc1pzwa89e05x3ym25729tdduc0t77ktpe2xf24mwlw6ryamx3dz6v9q478eul</code>
+              <span class="copy-hint">Click to copy</span>
+            </div>
+            <div class="donation-item">
+              <span class="donation-label">Solana (SOL)</span>
+              <code class="donation-address" onclick="copyAddress(this)">DScse4Skd1JpW3sc7RrdMeJdZVkUpXw6X98B28Uv9Gmp</code>
+              <span class="copy-hint">Click to copy</span>
+            </div>
+          </div>
+          <p class="donation-thanks">Your support keeps this project free for everyone. Thank you! 🙏</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ / Context -->
+    <section class="faq-section">
+      <div class="container">
+        <h2 class="section-title">EV Cost FAQs — Australia 2025</h2>
+        <div class="faq-grid">
+          <div class="faq-item">
+            <h3>How much does it cost to charge an EV in Australia?</h3>
+            <p>Home charging averages 28–38c/kWh depending on your state, costing roughly $4–8 for a full charge. Public DC fast charging costs approximately 55–65c/kWh. Most EV owners do 80–90% of their charging at home overnight.</p>
+          </div>
+          <div class="faq-item">
+            <h3>What is the FBT exemption for EVs in 2025?</h3>
+            <p>EVs under the luxury car tax threshold ($89,332 for 2025) are exempt from Fringe Benefits Tax when provided through a salary sacrifice arrangement. This can save employees $5,000–$15,000+ per year depending on their marginal tax rate.</p>
+          </div>
+          <div class="faq-item">
+            <h3>Is the NSW $3,000 EV rebate still available in 2025?</h3>
+            <p>The NSW EV rebate scheme ran from 2021 and provided $3,000 for eligible EVs under $68,750. Check the current status at Service NSW as the program had limited allocations. Stamp duty exemption and toll relief may still apply.</p>
+          </div>
+          <div class="faq-item">
+            <h3>What are the cheapest EVs to run in Australia?</h3>
+            <p>The BYD Atto 3 and MG ZS EV offer the lowest entry price combined with efficient energy consumption. The Tesla Model 3 offers the best long-term value factoring in software features and residual value.</p>
+          </div>
+          <div class="faq-item">
+            <h3>How do Australian EV electricity rates compare?</h3>
+            <p>South Australia has the highest electricity rates (~38c/kWh) while Queensland is lowest (~27c/kWh). This significantly affects running cost — SA drivers save slightly less on fuel but still save substantially compared to petrol.</p>
+          </div>
+          <div class="faq-item">
+            <h3>What does the New Vehicle Efficiency Standard (NVES) mean for EV buyers?</h3>
+            <p>Australia's NVES requires car manufacturers to hit fleet-average CO₂ targets from 2025. This incentivises manufacturers to sell more EVs and PHEVs, increasing model availability and driving down prices for Australian consumers.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-left">
+          <span class="logo-icon">⚡</span>
+          <strong>Australia EV Cost Calculator 2025</strong>
+          <span class="footer-sep">|</span>
+          Built by <a href="https://github.com/DarnOsint" target="_blank" rel="noopener">DarnOsint</a>
+        </div>
+        <div class="footer-right">
+          <a href="https://github.com/DarnOsint/australia-ev-cost-calculator" target="_blank" rel="noopener">GitHub</a>
+          <span class="footer-sep">|</span>
+          <span>MIT License</span>
+          <span class="footer-sep">|</span>
+          <span>Data: 2025</span>
+        </div>
+      </div>
+      <div class="footer-seo">
+        australia ev cost calculator 2025 &bull; electric car running cost australia &bull; ev vs petrol australia &bull; ev savings calculator &bull; ev total cost of ownership australia
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast">Address copied!</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
